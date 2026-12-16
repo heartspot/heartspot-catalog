@@ -104,7 +104,6 @@ figcaption{ font-size:.8rem; color:var(--color-muted); margin-top:.5rem; text-al
     padding:.3rem .1rem; border-top:none; min-height:auto; font-size:.88rem;
   }
   .site-nav li a[aria-current="page"]{ background:none; border-bottom:2px solid #fff; }
-  .site-nav__external{ margin-left:auto; }
 }
 @media (min-width:800px) and (max-width:959px){
   .site-nav ul{ gap:.2rem .9rem; }
@@ -185,6 +184,7 @@ section:first-child{ border-top:none; padding-top:1.6rem; }
 .fact-list li{ display:flex; gap:.8rem; padding:.5rem 0; border-top:1px solid var(--color-line); }
 .fact-list li:first-child{ border-top:none; }
 .fact-list dt,.fact-list .fact-term{ flex:0 0 5.5em; font-weight:700; color:var(--color-navy); font-size:.9rem; }
+.fact-list--wide .fact-term{ flex-basis:7.5em; }
 .fact-list .fact-desc{ flex:1 1 auto; font-size:.92rem; margin:0; }
 
 .course-grid{ display:grid; grid-template-columns:1fr; gap:.9rem; margin-bottom:1.2rem; }
@@ -233,6 +233,8 @@ details.news-past{ margin-top:1.2rem; }
 details.news-past summary{ cursor:pointer; font-weight:700; color:var(--color-navy); padding:.5rem 0; min-height:44px; display:flex; align-items:center; }
 
 /* ---- アクセス / お問い合わせ ---- */
+.access-map{ display:block; width:100%; height:260px; border:1px solid var(--color-line); margin-bottom:1rem; }
+@media (min-width:800px){ .access-map{ height:340px; } }
 .access-photo img{ width:100%; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--color-line); margin-bottom:1rem; }
 address{ font-style:normal; }
 .contact-grid{ display:grid; grid-template-columns:1fr; gap:.8rem; margin:1rem 0 1.4rem; }
@@ -246,6 +248,8 @@ address{ font-style:normal; }
 .contact-btn--wide{ grid-column:1 / -1; } /* 2列レイアウトでも1本で横いっぱい（主導線＝問い合わせフォーム） */
 .contact-btn--insta{ background:#b23a6e; }
 .contact-btn--insta:hover{ background:#8f2e58; }
+.contact-btn--line{ background:#0B7A3E; }
+.contact-btn--line:hover{ background:#075c2d; }
 .contact-btn--tel{ font-size:1.35rem; min-height:64px; letter-spacing:.04em; } /* 電話番号を大きく見せる（草木染めワークショップのご予約） */
 
 .partner-card{
