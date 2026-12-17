@@ -315,12 +315,6 @@ address{ font-style:normal; }
 .hero + .kogin-divider,.photo-band + .kogin-divider,section[aria-labelledby="entry-heading"] + .kogin-divider{ display:none; }
 
 /* ---- トップだけの小さな動き（stitch.js が html に js-top / js-motion / on を付ける） ---- */
-/* ヘッダー：上に残し、40px 以上送ったら下にごく薄い影 */
-html.js-top{ scroll-padding-top:6rem; }
-html.js-top .site-header{ position:sticky; top:0; z-index:50; transition:box-shadow .3s ease; }
-html.js-top.on .site-header{ box-shadow:0 8px 16px -12px rgba(43,38,32,.3); }
-@media (max-width:799px){ html.js-top .site-nav.is-open{ max-height:calc(100vh - 6.5rem); max-height:calc(100dvh - 6.5rem); overflow-y:auto; overscroll-behavior:contain; } }
-@media (min-width:800px){ html.js-top{ scroll-padding-top:9rem; } }
 /* 各 section：下から 12px・0.5 秒でふわっと出る（JS が無い時・動きを減らす設定では最初から見える） */
 html.js-motion main > section:not(.hero){ opacity:0; transform:translateY(12px); transition:opacity .5s ease-out,transform .5s ease-out; }
 html.js-motion main > section.is-in{ opacity:1; transform:none; }
