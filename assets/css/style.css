@@ -140,13 +140,17 @@ section:first-child{ padding-top:2.6rem; }
 .hero__lead{ color:var(--color-ink); font-size:1rem; margin-bottom:1.5rem; }
 .hero__photo{ margin-bottom:1.3rem; }
 .hero__photo img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px; }
-/* トップの動き（色の糸がハートを縫い上げる・見本 v4）。地は生成りの布＝ごく薄い織り目。絵は stitch.js、JS が無い時は手前の SVG */
-.hero__art{
-  position:relative; height:240px; max-width:640px; margin:0 auto 1.6rem; border-radius:8px; overflow:hidden;
-  background-color:#F7F1E3;
-  background-image:repeating-linear-gradient(0deg,rgba(91,70,54,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(91,70,54,.035) 0 1px,transparent 1px 3px);
+/* トップの動き（色の糸がハートを縫い上げる・見本 v5）＝ヒーロー全体の背景。絵は stitch.js、JS が無い時は手前の SVG
+   重なり：生成りの布（ごく薄い織り目） → 糸（.hero__art） → 生成りのベール（::before） → 文・札・ボタン
+   スマホ・タブレット：ハートは上の帯（中心が上から 125px）、文はその下から。ベールは 240px あたりから */
+.hero{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:radial-gradient(ellipse 60% 70% at 8% 0%,rgba(169,84,63,.07),transparent 70%),repeating-linear-gradient(0deg,rgba(91,70,54,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(91,70,54,.035) 0 1px,transparent 1px 3px);
 }
-@media (min-width:600px){ .hero__art{ height:280px; } }
+@media (max-width:959px){ main > .hero{ padding-top:250px; } }   /* section:first-child より強く：文はハートの下から */
+.hero::before{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(251,247,236,0) 0,rgba(251,247,236,0) 220px,rgba(251,247,236,.92) 244px); }
+.hero > *{ position:relative; z-index:2; }
+.hero > .hero__art{ position:absolute; inset:0; z-index:0; pointer-events:none; }
 .hero__still,.hero__canvas{ position:absolute; left:0; top:0; width:100%; height:100%; display:block; }
 .hero__still--pc{ display:none; }
 .hero__canvas{ visibility:hidden; }
@@ -176,7 +180,9 @@ section:first-child{ padding-top:2.6rem; }
   .hero > .catalog-links{ grid-row:2; } .hero > h1{ grid-row:3; } .hero > .hero__catch{ grid-row:4; } .hero > .hero__lead{ grid-row:5; } .hero > .btn-row{ grid-row:6; }
   .hero__photo{ grid-column:2; grid-row:1 / 8; margin:0; position:relative; min-height:460px; }
   .hero__photo img{ position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; }
-  .hero > .hero__art{ grid-column:2; grid-row:1 / 8; height:auto; min-height:440px; max-width:none; margin:0; }
+  /* PC：ハートは右（横 73%）。糸は文の列の後ろを通る＝文の後ろに左から右への生成りのベール */
+  .hero > .hero__art{ grid-column:auto; grid-row:auto; }
+  .hero::before{ background:linear-gradient(90deg,rgba(251,247,236,.92) 0,rgba(251,247,236,.92) 40%,rgba(251,247,236,0) 58%); }
   .hero__still--pc{ display:block; }
   .hero__still--sp{ display:none; }
   .hero h1{ font-size:2.9rem; }
