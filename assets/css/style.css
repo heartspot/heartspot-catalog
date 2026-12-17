@@ -140,13 +140,23 @@ section:first-child{ padding-top:2.6rem; }
 .hero__lead{ color:var(--color-ink); font-size:1rem; margin-bottom:1.5rem; }
 .hero__photo{ margin-bottom:1.3rem; }
 .hero__photo img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px; }
-.hero__photo--collage{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-.hero__photo--collage img{ aspect-ratio:1/1; height:100%; animation:collage-in .6s ease-out both; }
-.hero__photo--collage .c1{ grid-column:1 / 4; aspect-ratio:4/3; object-position:50% 50%; }
-.hero__photo--collage .c2{ animation-delay:.12s; object-position:50% 50%; }
-.hero__photo--collage .c3{ animation-delay:.24s; object-position:50% 50%; }
-.hero__photo--collage .c4{ animation-delay:.36s; object-position:50% 40%; }
-@keyframes collage-in{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+/* トップの動き（色の糸がハートを縫い上げる・見本 v4）。地は生成りの布＝ごく薄い織り目。絵は stitch.js、JS が無い時は手前の SVG */
+.hero__art{
+  position:relative; height:240px; max-width:640px; margin:0 auto 1.6rem; border-radius:8px; overflow:hidden;
+  background-color:#F7F1E3;
+  background-image:repeating-linear-gradient(0deg,rgba(91,70,54,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(91,70,54,.035) 0 1px,transparent 1px 3px);
+}
+@media (min-width:600px){ .hero__art{ height:280px; } }
+.hero__still,.hero__canvas{ position:absolute; left:0; top:0; width:100%; height:100%; display:block; }
+.hero__still--pc{ display:none; }
+.hero__canvas{ visibility:hidden; }
+.hero__art.run .hero__canvas{ visibility:visible; }
+.hero__art.run .hero__still{ display:none; }
+/* 組み写真：ヒーローのすぐ下に全幅の帯（スマホ 2×2・広い画面は 4 枚横並び） */
+.photo-band{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; width:min(var(--wide),calc(100% - 2 * var(--gutter))); margin:0 auto; padding:0 0 2.4rem; }
+.photo-band img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px; }
+.photo-band .c4{ object-position:50% 40%; }
+@media (min-width:700px){ .photo-band{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; } }
 .btn-row{ display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; margin-bottom:.5rem; }
 .btn{
   display:inline-flex; align-items:center; justify-content:center; min-height:48px;
@@ -166,10 +176,9 @@ section:first-child{ padding-top:2.6rem; }
   .hero > .catalog-links{ grid-row:2; } .hero > h1{ grid-row:3; } .hero > .hero__catch{ grid-row:4; } .hero > .hero__lead{ grid-row:5; } .hero > .btn-row{ grid-row:6; }
   .hero__photo{ grid-column:2; grid-row:1 / 8; margin:0; position:relative; min-height:460px; }
   .hero__photo img{ position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; }
-  .hero__photo--collage{ grid-template-columns:1.25fr 1fr; grid-template-rows:repeat(3,minmax(0,1fr)); }
-  .hero__photo--collage img{ position:static; }
-  .hero__photo--collage .c1{ grid-column:1; grid-row:1 / 4; aspect-ratio:auto; }
-  .hero__photo--collage .c2,.hero__photo--collage .c3,.hero__photo--collage .c4{ grid-column:2; aspect-ratio:auto; }
+  .hero > .hero__art{ grid-column:2; grid-row:1 / 8; height:auto; min-height:440px; max-width:none; margin:0; }
+  .hero__still--pc{ display:block; }
+  .hero__still--sp{ display:none; }
   .hero h1{ font-size:2.9rem; }
   .hero__sub{ font-size:.4em; }
   .catalog-links{ justify-content:flex-start; }
@@ -189,6 +198,9 @@ section[aria-labelledby="entry-heading"]{ background:var(--color-bg-panel); padd
 .entry-card:hover > img{ filter:brightness(1.04); }
 .entry-card h3,.entry-card p{ margin-left:1.3rem; margin-right:1.3rem; }
 .entry-card h3{ margin-bottom:.5rem; color:var(--color-navy); display:flex; justify-content:space-between; gap:.6rem; line-height:1.5; }
+/* hover・キーボードで移った時：見出しの下に柿色の運針の点線が左から右へ縫われる */
+.entry-card h3{ padding-bottom:.4rem; background:repeating-linear-gradient(90deg,var(--color-iro) 0 9px,transparent 9px 15px) left bottom / 0 2px no-repeat; transition:background-size .4s ease-out; }
+.entry-card:hover h3,.entry-card:focus-visible h3{ background-size:100% 2px; }
 .entry-card h3::after{ content:"→"; content:"→" / ""; color:var(--color-iro); flex-shrink:0; }
 .entry-card:hover h3::after{ color:var(--color-iro-deep); }
 .entry-card p{ margin:0 1.3rem; font-size:.9rem; line-height:1.8; color:var(--color-muted); }
@@ -300,7 +312,19 @@ address{ font-style:normal; }
 /* ---- 区切り（こぎんの刺し目の帯） ---- */
 .kogin-divider{ width:min(var(--content),calc(100% - 2 * var(--gutter))); height:10px; margin:0 auto; background:var(--stitch) repeat-x left center; }
 .kogin-divider span{ display:none; }
-.hero + .kogin-divider,section[aria-labelledby="entry-heading"] + .kogin-divider{ display:none; }
+.hero + .kogin-divider,.photo-band + .kogin-divider,section[aria-labelledby="entry-heading"] + .kogin-divider{ display:none; }
+
+/* ---- トップだけの小さな動き（stitch.js が html に js-top / js-motion / on を付ける） ---- */
+/* ヘッダー：上に残し、40px 以上送ったら下にごく薄い影 */
+html.js-top{ scroll-padding-top:6rem; }
+html.js-top .site-header{ position:sticky; top:0; z-index:50; transition:box-shadow .3s ease; }
+html.js-top.on .site-header{ box-shadow:0 8px 16px -12px rgba(43,38,32,.3); }
+@media (max-width:799px){ html.js-top .site-nav.is-open{ max-height:calc(100vh - 6.5rem); max-height:calc(100dvh - 6.5rem); overflow-y:auto; overscroll-behavior:contain; } }
+@media (min-width:800px){ html.js-top{ scroll-padding-top:9rem; } }
+/* 各 section：下から 12px・0.5 秒でふわっと出る（JS が無い時・動きを減らす設定では最初から見える） */
+html.js-motion main > section:not(.hero){ opacity:0; transform:translateY(12px); transition:opacity .5s ease-out,transform .5s ease-out; }
+html.js-motion main > section.is-in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){ html.js-motion main > section{ opacity:1; transform:none; } }
 
 /* ================= フッター ================= */
 .site-footer{ background:var(--color-bg-panel); color:var(--color-ink); border-top:1px solid var(--color-line); padding:0 0 2.4rem; margin-top:0; }
