@@ -74,6 +74,8 @@
         past.forEach(function (it) { pastList.appendChild(renderItem(it)); });
         pastDetails.hidden = false;
       }
+      // 文の最後の 1〜2 文字だけが次の行に落ちないように（keep-last-words.js）
+      if (window.keepLastWords) window.keepLastWords();
     })
     .catch(function (err) {
       if (emptyMsg) {
