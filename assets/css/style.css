@@ -354,3 +354,6 @@ html.js-motion main > section.is-in{ opacity:1; transform:none; }
   .site-header__brand{ column-gap:.5rem; margin-right:.3rem; }
   .nav-toggle{ padding:.5rem .65rem; gap:.4rem; }
 }
+/* 2 文が 1 行に収まらない時は、2 文目を丸ごと次の行から始める */
+.sent{ display:inline-block; }
+.sent .nw{ white-space:nowrap; }
