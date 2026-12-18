@@ -213,13 +213,15 @@ section[aria-labelledby="entry-heading"]{ background:var(--color-bg-panel); padd
 .entry-card h3::after{ content:"→"; content:"→" / ""; color:var(--color-iro); flex-shrink:0; }
 .entry-card:hover h3::after{ color:var(--color-iro-deep); }
 .entry-card p{ margin:0 1.3rem; font-size:.9rem; line-height:1.8; color:var(--color-muted); }
+.entry-card p:not(#latest-news-line){ line-break:strict; word-break:keep-all; overflow-wrap:anywhere; }   /* 札の説明は <wbr> を入れた言葉の切れ目だけで改行（お知らせは投稿で中身が変わるので除く） */
 
 .audience-list{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr; gap:1rem; }
 @media (min-width:700px){ .audience-list{ grid-template-columns:1fr 1fr; } }
 .audience-list li{ margin:0; }
 .audience-list a{ display:block; height:100%; padding:1.2rem 1.4rem; background:var(--color-bg-panel); border:1px solid var(--color-line); border-left:3px solid var(--color-iro); border-radius:0 4px 4px 0; font-weight:700; font-size:1.05rem; text-decoration:none; color:var(--color-navy); }
 .audience-list a:hover{ border-left-color:var(--color-iro-deep); background:#EDE2C6; }
-.audience-list span{ display:block; font-size:.9rem; color:var(--color-muted); font-weight:400; margin-top:.3rem; line-height:1.8; }
+.audience-list a > span{ display:block; font-size:.9rem; color:var(--color-muted); font-weight:400; margin-top:.3rem; line-height:1.8; }
+.audience-list a{ line-break:strict; word-break:keep-all; overflow-wrap:anywhere; }   /* <wbr> を入れた言葉の切れ目だけで改行 */
 
 /* ---- ギャラリー（商品紹介） ---- */
 .gallery{ display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-bottom:1rem; }
@@ -355,4 +357,4 @@ html.js-motion main > section.is-in{ opacity:1; transform:none; }
 }
 /* 2 文が 1 行に収まらない時は、2 文目を丸ごと次の行から始める */
 .sent{ display:inline-block; }
-.sent .nw{ white-space:nowrap; }
+.nw{ white-space:nowrap; }   /* 「」の後ろの「で」だけが次の行に落ちないように、ひとかたまりで送る */
