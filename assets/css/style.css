@@ -357,4 +357,5 @@ html.js-motion main > section.is-in{ opacity:1; transform:none; }
 }
 /* 2 文が 1 行に収まらない時は、2 文目を丸ごと次の行から始める */
 .sent{ display:inline-block; }
+.phrase{ line-break:strict; word-break:keep-all; overflow-wrap:anywhere; }   /* <wbr> を入れた言葉の切れ目だけで改行（iPhone の Safari 向け） */
 .nw{ white-space:nowrap; }   /* 「」の後ろの「で」だけが次の行に落ちないように、ひとかたまりで送る */
