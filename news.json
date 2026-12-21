@@ -26,5 +26,18 @@
     "start": "2026-12-17",
     "end": "2027-01-03",
     "body": "2026年12月29日（火）から2027年1月3日（日）まで、お休みします。\n年内は12月28日（月）まで、年明けは1月4日（月）から、いつもどおり開いています。"
+  },
+  {
+    "id": "nmxxxlqemd611af",
+    "title": "テスト（PDF）",
+    "start": "2027-03-01",
+    "end": "2027-03-02",
+    "body": "テストです。すぐに消します。",
+    "photos": [
+      "https://5tm0qxwwoyzidltz.public.blob.vercel-storage.com/news/20261221-6xMjSPFpn47tIUBpAfQTXP8vTmSOH5.jpg"
+    ],
+    "pamphlet": [
+      "https://5tm0qxwwoyzidltz.public.blob.vercel-storage.com/news/20261221-w1dhrZraWXinv5a8WXCYAsscg2IpOp.pdf"
+    ]
   }
 ]
