@@ -12,6 +12,29 @@
     return p[0] + '年' + parseInt(p[1], 10) + '月' + parseInt(p[2], 10) + '日';
   }
 
+  // 添付（写真・パンフレット）は投稿フォームが news-files/ に置いたものだけを出す
+  var FILE_RE = /^news-files\/[A-Za-z0-9-]+\.(jpg|png|pdf)$/;
+  function files(list) {
+    return (Array.isArray(list) ? list : []).filter(function (p) { return typeof p === 'string' && FILE_RE.test(p); });
+  }
+
+  function linkTo(src) {
+    var a = document.createElement('a');
+    a.href = src;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+  }
+
+  function image(src, alt) {
+    var img = document.createElement('img');
+    img.src = src;
+    img.alt = alt;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    return img;
+  }
+
   function renderItem(it) {
     var li = document.createElement('li');
     li.className = 'news-item';
@@ -31,6 +54,41 @@
       body.className = 'news-item__body';
       body.textContent = it.body;
       li.appendChild(body);
+    }
+
+    // 写真: 並べて出す。押すと大きく開く
+    var photos = files(it.photos);
+    if (photos.length) {
+      var gal = document.createElement('div');
+      gal.className = 'news-item__photos';
+      photos.forEach(function (src, i) {
+        var a = linkTo(src);
+        a.appendChild(image(src, it.title + 'の写真' + (photos.length > 1 ? (i + 1) : '')));
+        gal.appendChild(a);
+      });
+      li.appendChild(gal);
+    }
+
+    // パンフレット・チラシ: 画像はそのまま見せ、PDF はボタンで開く
+    var pamph = files(it.pamphlet);
+    if (pamph.length) {
+      var box = document.createElement('div');
+      box.className = 'news-item__files';
+      var pdfCount = pamph.filter(function (p) { return /\.pdf$/.test(p); }).length;
+      var pdfNo = 0;
+      pamph.forEach(function (src) {
+        var a = linkTo(src);
+        if (/\.pdf$/.test(src)) {
+          pdfNo++;
+          a.className = 'btn btn--outline news-item__pdf';
+          a.textContent = 'パンフレット' + (pdfCount > 1 ? pdfNo : '') + 'を見る（PDF）';
+        } else {
+          a.className = 'news-item__flyer';
+          a.appendChild(image(src, it.title + 'のチラシ'));
+        }
+        box.appendChild(a);
+      });
+      li.appendChild(box);
     }
     return li;
   }

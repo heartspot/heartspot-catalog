@@ -289,6 +289,13 @@ details.faq p{ margin:.5rem 0 0 1.6em; font-size:.92rem; }
 .news-item__date{ font-size:.875rem; color:var(--color-muted); margin:0 0 .3rem; }
 .news-item__title{ font-weight:700; margin:0 0 .3rem; }
 .news-item__body{ font-size:.9rem; margin:0; white-space:pre-line; }
+.news-item__photos{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.5rem; margin:.8rem 0 0; max-width:560px; }
+.news-item__photos a{ display:block; border-radius:4px; overflow:hidden; }
+.news-item__photos img{ display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--color-bg-panel); }
+.news-item__files{ display:flex; flex-wrap:wrap; gap:.7rem; align-items:flex-start; margin:.8rem 0 0; }
+.news-item__flyer{ display:block; }
+.news-item__flyer img{ display:block; width:auto; max-width:min(100%,340px); height:auto; border:1px solid var(--color-line); border-radius:3px; background:#fff; }
+.news-item__pdf{ min-height:44px; padding:.55rem 1.1rem; }
 #news-empty{ color:var(--color-muted); font-size:.9rem; }
 details.news-past{ margin-top:1.2rem; }
 details.news-past summary{ cursor:pointer; font-weight:700; color:var(--color-navy); padding:.5rem 0; min-height:44px; display:flex; align-items:center; }
