@@ -13,7 +13,8 @@
   }
 
   // 添付（写真・パンフレット）は投稿フォームが Vercel Blob の置き場（news/）に置いたものだけを出す（2026-12-21〜）
-  var FILE_RE = /^https:\/\/5tm0qxwwoyzidltz\.public\.blob\.vercel-storage\.com\/news\/[A-Za-z0-9-]+\.(jpg|png|pdf)$/;
+  // 置き場はハートの Vercel の heartspot-news（2026-12-22 に伎海個人の置き場から替えた）。置き場を作り直したらここも直す
+  var FILE_RE = /^https:\/\/8jdbmbymp8yxnzht\.public\.blob\.vercel-storage\.com\/news\/[A-Za-z0-9-]+\.(jpg|png|pdf)$/;
   function files(list) {
     return (Array.isArray(list) ? list : []).filter(function (p) { return typeof p === 'string' && FILE_RE.test(p); });
   }
