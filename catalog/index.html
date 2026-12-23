@@ -128,7 +128,7 @@
     min-height:100svh;
     display:flex;
     flex-direction:column;
-    padding-top:2rem;
+    padding-top:3.4rem;
   }
   .hero .photo--hero{
     flex:1 1 auto;
@@ -198,11 +198,12 @@
     display:flex;
     flex-wrap:wrap;
     justify-content:center;
-    row-gap:.4rem;
-    padding:.5rem 0 .9rem;
+    row-gap:1rem;
+    padding:.8rem 0 1.2rem;
     border-bottom:1px solid var(--color-line);
   }
   .menu a{
+    position:relative;
     display:inline-block;
     padding:.3rem .6rem;
     font-size:.78rem;
@@ -212,9 +213,11 @@
     border-left:1px solid var(--color-line);
   }
   .menu a:first-child{ border-left:none; }
+  .menu a::after{ content:""; position:absolute; inset:-.5rem 0; } /* 見た目はそのままで、指で押せる高さを約 42px にする */
 
   /* ---- セクション共通 ---- */
   section, footer.about{ padding:1rem 0 2.5rem; }
+  @media (max-width:999px){ section, footer.about{ scroll-margin-top:2.4rem; } } /* 目次から飛んだ時、見出しが言語ボタンに隠れないように */
   .section-heading{ font-size:1.35rem; }
   .section-subheading{ font-size:1.05rem; margin-top:2rem; }
 
@@ -355,7 +358,8 @@
     font-size:.72rem;
     line-height:1;
     letter-spacing:.02em;
-    padding:.45rem .55rem;
+    min-height:40px;
+    padding:0 .7rem;
     cursor:pointer;
   }
   .langbar__btn:first-child{ border-left:0; }
@@ -367,7 +371,7 @@
   }
   @media (min-width:1000px){
     .langbar{ top:1.2rem; right:1.2rem; }
-    .langbar__btn{ font-size:.78rem; padding:.5rem .7rem; }
+    .langbar__btn{ font-size:.78rem; }
   }
   /* 対訳が無い（＝構造上その言語に存在しない）要素の非表示。
      .kogin-divider 等 display 指定のある要素にも効くよう !important を付ける */
@@ -446,18 +450,18 @@
 
 <section id="new-items" aria-label="新しく加わった商品">
   <figure class="photo">
-    <img class="photo__frame" src="images/prod-okusuritecho.jpg" alt="こぎん刺しの幾何学模様をあしらったお薬手帳ケース2点">
+    <img class="photo__frame" loading="lazy" src="images/prod-okusuritecho.jpg" alt="こぎん刺しの幾何学模様をあしらったお薬手帳ケース2点">
   </figure>
   <figure class="photo">
-    <img class="photo__frame" src="images/prod-shiori.jpg" alt="りんごのこぎん刺しをあしらった栞2点">
+    <img class="photo__frame" loading="lazy" src="images/prod-shiori.jpg" alt="りんごのこぎん刺しをあしらった栞2点">
   </figure>
 </section>
 
 <section id="story" aria-labelledby="story-heading">
   <h2 id="story-heading" class="section-heading" data-i18n="story.heading">津軽の手仕事から生まれるもの</h2>
 
-  <p data-lang-only="en" hidden>During the Edo period, farmers in the Tsugaru region of Aomori were forbidden from wearing cotton kimono, and had to survive the long winters wrapped in nothing but a single layer of coarse hemp cloth. Kogin-zashi is counted among Japan's three great sashiko embroidery traditions, and at Heart Spot we stitch it — one piece at a time — into coasters, pouches, bags, and Omamori, a traditional Japanese protective charm.</p>
-  <p data-lang-only="zh" hidden>江戶時代，津輕地區的農民被禁止穿著棉製和服，只能靠著一件織眼粗疏的麻布，撐過漫長的寒冬。小巾刺是日本三大刺子繡之一，在 Heart Spot，我們將它一針一針地繡進杯墊、小物包、提袋，以及御守（日式護身符）之中。</p>
+  <p data-lang-only="en" hidden>During the Edo period, farmers in the Tsugaru region of Aomori were forbidden from wearing cotton kimono, and had to survive the long winters wrapped in nothing but a single layer of coarse hemp cloth. Kogin-zashi is counted among Japan's three great sashiko embroidery traditions, and at Heart Spot we stitch it — one piece at a time — into coasters, business card cases, coin purses, and Omamori, a traditional Japanese protective charm.</p>
+  <p data-lang-only="zh" hidden>江戶時代，津輕地區的農民被禁止穿著棉製和服，只能靠著一件織眼粗疏的麻布，撐過漫長的寒冬。小巾刺是日本三大刺子繡之一，在 Heart Spot，我們將它一針一針地繡進杯墊、名片夾、零錢包，以及御守（日式護身符）之中。</p>
 
   <div class="story__docx" data-lang-only="en" hidden>
     <p class="story__lead"><strong>Kogin-zashi – A Tradition Stitched with the Spirit of Aomori</strong></p>
@@ -477,24 +481,24 @@
   </div>
   <p data-i18n="story.p1" data-lang-only="ja">こぎん刺しは、津軽の農村で生まれた実用の技です。江戸時代、この地方の農民は木綿の着物を着ることを許されず、目の粗い麻布一枚で長い冬を越さなければなりませんでした。少しでも布を丈夫に、少しでも暖かくするために、女性たちは木綿の糸で布目を埋めるように刺し続けました。</p>
 
-  <p data-i18n="story.p2" data-lang-only="ja">生き延びるための手仕事が、幾何学模様の美として今に残っています。この技法は、日本三大刺し子のひとつ。ハートスポットでは、コースターや御守り、ポーチやバッグにひとつずつ刺しています。</p>
+  <p data-i18n="story.p2" data-lang-only="ja">生き延びるための手仕事が、幾何学模様の美として今に残っています。この技法は、日本三大刺し子のひとつ。ハートスポットでは、コースターや御守り、名刺入れや小銭入れにひとつずつ刺しています。</p>
 
   <figure class="photo">
-    <img class="photo__frame" src="images/story-kogin-stitching-hands.jpg" alt="こぎん刺しを刺している手元">
+    <img class="photo__frame" loading="lazy" src="images/story-kogin-stitching-hands.jpg" alt="こぎん刺しを刺している手元">
   </figure>
 
   <h3 class="section-subheading" data-i18n="story.sub1">ねぶたの記憶を、日常の道具に</h3>
   <p data-i18n="story.p3">もうひとつの柱が、ねぶたの絵柄をまとった生地です。ねぶたの顔をあしらった藍と白の生地。この生地をバッグや巾着に仕立てています。祭りの記憶を、日常の道具に変える仕事です。</p>
 
   <figure class="photo">
-    <img class="photo__frame" src="images/story-nebuta-bag.jpg" alt="ねぶたの顔をあしらった藍と白の生地のバッグ">
+    <img class="photo__frame" loading="lazy" src="images/story-nebuta-bag.jpg" alt="ねぶたの顔をあしらった藍と白の生地のバッグ">
   </figure>
 
   <h3 class="section-subheading" data-i18n="story.sub2">同じものは、ひとつとない</h3>
   <p data-i18n="story.p4">一点もののピアスは、ビーズやタッセル、かぎ針編み、ガラス玉など、作り手一人ひとりが選ぶ素材と組み合わせでできています。御守りもまた、糸を選び、形を整え、一つずつ手で仕上げる一点ものです。</p>
 
   <figure class="photo">
-    <img class="photo__frame" src="images/story-pierce-lineup.jpg" alt="一点もののピアスの一覧">
+    <img class="photo__frame" loading="lazy" src="images/story-pierce-lineup.jpg" alt="一点もののピアスの一覧">
   </figure>
 
   <p data-i18n="story.p5" data-lang-only="ja">作っているのは、障がいのある利用者たちです。ですがこの商品を選んでいただきたい理由は、そこではありません。津軽の伝統工芸を受け継ぐ丁寧な手仕事、一枚の布・一本の糸に向き合う時間、そこから生まれる物そのものの良さで選んでいただきたいと考えています。</p>
@@ -515,7 +519,7 @@
   <div class="product">
     <h4 class="product__name" data-i18n="prod.omamori.name">御守り</h4>
     <figure class="photo">
-      <img class="photo__frame" src="images/prod-omamori.jpg" alt="こぎん刺しの御守り">
+      <img class="photo__frame" loading="lazy" src="images/prod-omamori.jpg" alt="こぎん刺しの御守り">
     </figure>
     <p class="product__desc" data-i18n="prod.omamori.d1">真言宗阿闍梨でもある理事長が、一体ずつ魂入れ（しんいれ）をしています。</p>
     <p class="product__desc" data-i18n="prod.omamori.d2">糸を選び、形を整え、一つずつ手で仕上げた一点ものです。自分のお守りに、大切な人への贈り物に。</p>
@@ -525,7 +529,7 @@
   <div class="product">
     <h4 class="product__name" data-i18n="prod.coaster.name">コースター</h4>
     <figure class="photo">
-      <img class="photo__frame" src="images/prod-coaster.jpg" alt="こぎん刺しのコースター">
+      <img class="photo__frame" loading="lazy" src="images/prod-coaster.jpg" alt="こぎん刺しのコースター">
     </figure>
     <p class="product__desc" data-i18n="prod.coaster.d1">こぎん刺しの幾何学模様を、毎日の食卓に。手刺しのため一枚ごとに表情が異なります。</p>
     <p class="product__price" data-i18n="prod.coaster.price">価格：600円</p>
@@ -534,7 +538,7 @@
   <div class="product">
     <h4 class="product__name" data-i18n="prod.okusuri.name">お薬手帳ケース</h4>
     <figure class="photo">
-      <img class="photo__frame" src="images/prod-okusuritecho.jpg" alt="こぎん刺しの幾何学模様をあしらったお薬手帳ケース2点">
+      <img class="photo__frame" loading="lazy" src="images/prod-okusuritecho.jpg" alt="こぎん刺しの幾何学模様をあしらったお薬手帳ケース2点">
     </figure>
     <p class="product__desc" data-i18n="prod.okusuri.d1">こぎん刺しの幾何学模様をあしらった、お薬手帳ケースです。</p>
     <p class="product__price" data-i18n="prod.okusuri.price">価格：1,300円</p>
@@ -543,7 +547,7 @@
   <div class="product">
     <h4 class="product__name" data-i18n="prod.card.name">名刺入れ</h4>
     <figure class="photo">
-      <img class="photo__frame" src="images/prod-card.jpg" alt="こぎん刺しの名刺入れ">
+      <img class="photo__frame" loading="lazy" src="images/prod-card.jpg" alt="こぎん刺しの名刺入れ">
     </figure>
     <p class="product__desc" data-i18n="prod.card.d1">こぎん刺しの幾何学模様を手元に。カード入れ・普段の持ち歩きにも使えます。</p>
     <p class="product__price" data-i18n="prod.card.price">価格：3,500円</p>
@@ -552,7 +556,7 @@
   <div class="product">
     <h4 class="product__name" data-i18n="prod.kozeniire.name">こぎん刺し 小銭入れ</h4>
     <figure class="photo">
-      <img class="photo__frame" src="images/prod-kozeniire.jpg" alt="こぎん刺しの小銭入れを両手のひらに載せたところ" data-i18n-alt="prod.kozeniire.alt">
+      <img class="photo__frame" loading="lazy" src="images/prod-kozeniire.jpg" alt="こぎん刺しの小銭入れを両手のひらに載せたところ" data-i18n-alt="prod.kozeniire.alt">
     </figure>
     <p class="product__desc" data-i18n="prod.kozeniire.d1">手のひらに収まる大きさの、ファスナー付きの小銭入れです。</p>
     <p class="product__price" data-i18n="prod.kozeniire.price">価格：1,300円〜（販売店により異なります）</p>
@@ -561,7 +565,7 @@
   <div class="product">
     <h4 class="product__name" data-i18n="prod.kumasuzu.name">こぎん熊すず</h4>
     <figure class="photo">
-      <img class="photo__frame" src="images/prod-kumasuzu.jpg" alt="こぎん刺しをあしらった熊すず">
+      <img class="photo__frame" loading="lazy" src="images/prod-kumasuzu.jpg" alt="こぎん刺しをあしらった熊すず">
     </figure>
     <p class="product__desc" data-i18n="prod.kumasuzu.d1">熊すずの上からこぎん刺しをあしらいました。留め具で音が出ないように調節できるので、山歩きからまちなかまで、カラビナでバッグやリュックに付けてお使いいただけます。</p>
     <p class="product__price" data-i18n-html="prod.kumasuzu.price">価格：ご相談（下記「<a href="#buy">お求めはこちらから</a>」でご確認ください）</p>
@@ -570,7 +574,7 @@
   <h3 class="section-subheading" data-i18n="prod.sub.pierce">一点もののピアス</h3>
   <div class="product">
     <figure class="photo">
-      <img class="photo__frame" src="images/story-pierce-lineup.jpg" alt="一点もののピアスの一覧">
+      <img class="photo__frame" loading="lazy" src="images/story-pierce-lineup.jpg" alt="一点もののピアスの一覧">
     </figure>
     <p class="product__desc" data-i18n="prod.pierce.d1">ビーズ・タッセル・かぎ針編み・ガラス玉を組み合わせたピアスです。作り手一人ひとりが素材を選ぶため、同じものは二つとありません。</p>
     <p class="product__price" data-i18n="prod.pierce.price">価格：500円</p>
@@ -579,7 +583,7 @@
   <h3 class="section-subheading" data-i18n="prod.sub.nebuta">ねぶた柄生地のバッグ・巾着</h3>
   <div class="product">
     <figure class="photo">
-      <img class="photo__frame" src="images/story-nebuta-bag.jpg" alt="ねぶたの顔をあしらった藍と白の生地のバッグ">
+      <img class="photo__frame" loading="lazy" src="images/story-nebuta-bag.jpg" alt="ねぶたの顔をあしらった藍と白の生地のバッグ">
     </figure>
     <p class="product__desc" data-i18n="prod.nebuta.d1">ねぶたの顔をあしらった藍と白の生地。トートバッグ・巾着・肩掛けポーチに仕立てています。青森らしさを持ち歩ける一枚です。サイズはご相談ください。</p>
     <p class="product__price" data-i18n-html="prod.nebuta.price">価格：ご相談（下記「<a href="#buy">お求めはこちらから</a>」でご確認ください）</p>
@@ -599,7 +603,7 @@
   </ul>
 
   <figure class="photo">
-    <img class="photo__frame" src="images/order-made-cardcase.jpg" alt="オーダーメイドで製作した名刺入れ">
+    <img class="photo__frame" loading="lazy" src="images/order-made-cardcase.jpg" alt="オーダーメイドで製作した名刺入れ">
   </figure>
 </section>
 
@@ -792,7 +796,7 @@
       "story.cap3": "Photo: One-of-a-kind earrings.",
       "story.heading": "Born from the Handcraft of Tsugaru",
       "story.p1": "Kogin-zashi began as a practical craft in the farming villages of Tsugaru. During the Edo period, farmers in this region were forbidden from wearing cotton kimono, and had to survive the long winters wrapped in nothing but coarse hemp cloth. To make that cloth a little stronger and a little warmer, women stitched cotton thread into the weave, filling it in stitch by stitch.",
-      "story.p2": "A handcraft born of survival has come down to us as a thing of geometric beauty. Kogin-zashi is counted among Japan's three great sashiko embroidery traditions. At Heart Spot, we stitch it — one piece at a time — into coasters, Omamori charms, pouches, and bags.",
+      "story.p2": "A handcraft born of survival has come down to us as a thing of geometric beauty. Kogin-zashi is counted among Japan's three great sashiko embroidery traditions. At Heart Spot, we stitch it — one piece at a time — into coasters, Omamori charms, business card cases, and coin purses.",
       "story.p3": "The other pillar of our work is fabric printed with Nebuta imagery — indigo-and-white cloth featuring the faces of Nebuta floats. We shape this fabric into bags and drawstring pouches, turning the memory of the festival into something you can carry every day.",
       "story.p4": "Our one-of-a-kind earrings are made from beads, tassels, crochet work, and glass beads — each maker choosing their own materials and combinations. Our Omamori charms, too, are one-of-a-kind pieces: the thread is chosen, the shape is formed, and each one is finished by hand.",
       "story.p5": "The people who make these items are artisans with disabilities. But that is not the reason we hope you'll choose them. We want you to choose them for the careful handwork that carries on Tsugaru's traditional craft, for the time spent facing a single piece of cloth and a single thread, and for the goodness of the objects that time produces.",
@@ -889,7 +893,7 @@
       "story.cap3": "照片：獨一無二的耳環。",
       "story.heading": "誕生於津輕手作的工藝",
       "story.p1": "小巾刺誕生於津輕的農村，原本是一項實用的技藝。江戶時代，這片土地上的農民被禁止穿著棉製和服，只能靠著一件織眼粗疏的麻布，撐過漫長的寒冬。為了讓布料稍微堅固一些、溫暖一些，婦女們用棉線一針一針地將布目填滿。",
-      "story.p2": "這項為了生存而生的手藝，如今化為幾何圖案之美流傳至今。這項技法，是日本三大刺子繡之一。在 Heart Spot，我們將它一針一針地繡進杯墊、御守、小物包和提袋之中。",
+      "story.p2": "這項為了生存而生的手藝，如今化為幾何圖案之美流傳至今。這項技法，是日本三大刺子繡之一。在 Heart Spot，我們將它一針一針地繡進杯墊、御守、名片夾和零錢包之中。",
       "story.p3": "另一項核心工藝，是印有睡魔圖案的布料——藍白相間、繪有睡魔燈臉譜的布。我們將這種布料製成提袋與束口袋，把祭典的記憶，轉化為日常可用的物品。",
       "story.p4": "獨一無二的耳環，是由串珠、流蘇、鉤織與玻璃珠等素材組合而成，每位創作者都選擇自己喜歡的材料與搭配。御守也是如此，挑選線材、整理形狀，一件一件親手完成，皆是獨一無二的作品。",
       "story.p5": "製作這些商品的，是身心障礙的創作者們。但我們希望您選擇這些商品的理由，並不在此。我們希望您是因為那份傳承津輕傳統工藝的細心手藝、面對一塊布、一條線所投入的時間，以及由此誕生的作品本身的美好，而選擇它們。",
